@@ -1,0 +1,208 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Report an Issue | Routeable</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <header class="navbar">
+        <div class="logo">
+            <span>Routeable</span>
+        </div>
+
+        <nav>
+            <a href="/">Home</a>
+            <a href="/dashboard">My Dashboard</a>
+            <a href="/logout">Logout</a>
+        </nav>
+    </header>
+
+    <main class="report-container">
+
+        <h1>Report an Accessibility Issue</h1>
+        <p>Help make places more accessible for everyone.</p>
+
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                <div class="flash-message">
+                    {% for message in messages %}
+                        <p>{{ message }}</p>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+
+        <form id="reportForm"
+              class="report-form"
+              method="POST"
+              action="{{ url_for('report') }}"
+              enctype="multipart/form-data">
+
+            <div class="form-group">
+                <label for="placeName">Place Name</label>
+                <input
+                    type="text"
+                    id="placeName"
+                    name="place_name"
+                    placeholder="e.g. Pune Railway Station"
+                    maxlength="200"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="placeAddress">Place Address</label>
+                <textarea
+                    id="placeAddress"
+                    name="place_address"
+                    placeholder="Enter the complete address"
+                    required
+                ></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="issueType">Type of Issue</label>
+
+                <select id="issueType" name="issue_type" required>
+                    <option value="">Select an issue</option>
+                    <option value="Broken Wheelchair Ramp">Broken Wheelchair Ramp</option>
+                    <option value="Lift Not Working">Lift Not Working</option>
+                    <option value="Blocked Entrance">Blocked Entrance</option>
+                    <option value="Damaged Footpath">Damaged Footpath</option>
+                    <option value="Inaccessible Washroom">Inaccessible Washroom</option>
+                    <option value="Other">Other</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="description">Describe the Issue</label>
+                <textarea
+                    id="description"
+                    name="description"
+                    placeholder="Explain the accessibility problem..."
+                    maxlength="2000"
+                    required
+                ></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="reportPhoto">Upload a Photo (Optional)</label>
+
+                <input
+                    type="file"
+                    id="reportPhoto"
+                    name="report_photo"
+                    accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"
+                >
+
+                <small>
+                    Supported formats: JPG, JPEG, PNG and WEBP.
+                    Maximum file size: 5 MB.
+                </small>
+            </div>
+
+            <button type="submit" class="report-submit-btn">
+                Submit Report
+            </button>
+
+        </form>
+
+    </main>
+
+    <script>
+    document.addEventListener("DOMContentLoaded", function () {
+
+        const fields = [
+            "placeName",
+            "placeAddress",
+            "issueType",
+            "description"
+        ];
+
+        const storageKey = "routeable_report_draft";
+
+        const successMessage = document.querySelector(".flash-message");
+
+        if (successMessage &&
+            successMessage.textContent.includes("successfully")) {
+
+            localStorage.removeItem(storageKey);
+
+        } else {
+
+            const savedDraft = JSON.parse(
+                localStorage.getItem(storageKey) || "{}"
+            );
+
+            fields.forEach(function (id) {
+                const field = document.getElementById(id);
+
+                if (field && savedDraft[id] !== undefined) {
+                    field.value = savedDraft[id];
+                }
+            });
+        }
+
+        function saveDraft() {
+            const draft = {};
+
+            fields.forEach(function (id) {
+                const field = document.getElementById(id);
+
+                if (field) {
+                    draft[id] = field.value;
+                }
+            });
+
+            localStorage.setItem(storageKey, JSON.stringify(draft));
+        }
+
+        fields.forEach(function (id) {
+            const field = document.getElementById(id);
+
+            if (field) {
+                field.addEventListener("input", saveDraft);
+                field.addEventListener("change", saveDraft);
+            }
+        });
+
+        // Check selected photo size and format
+        const photoInput = document.getElementById("reportPhoto");
+
+        photoInput.addEventListener("change", function () {
+
+            const file = photoInput.files[0];
+
+            if (!file) return;
+
+            const allowedTypes = [
+                "image/jpeg",
+                "image/png",
+                "image/webp"
+            ];
+
+            if (!allowedTypes.includes(file.type)) {
+                alert("Please select a JPG, PNG or WEBP image.");
+                photoInput.value = "";
+                return;
+            }
+
+            if (file.size > 5 * 1024 * 1024) {
+                alert("The photo must be smaller than 5 MB.");
+                photoInput.value = "";
+            }
+        });
+
+    });
+    </script>
+
+</body>
+</html>

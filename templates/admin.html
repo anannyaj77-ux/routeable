@@ -1,0 +1,192 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | Routeable</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<header>
+    <nav>
+        <a href="/" class="logo">Routeable</a>
+
+        <div>
+            <a href="/">Home</a>
+            <a href="/dashboard">My Dashboard</a>
+            <a href="/logout">Logout</a>
+        </div>
+    </nav>
+</header>
+
+<main class="admin-container">
+
+    <section class="admin-heading">
+        <h1>Admin Dashboard</h1>
+        <p>Review accessibility reports and manage their verification status.</p>
+    </section>
+
+    <section class="admin-statistics">
+
+        <div class="admin-stat-card">
+            <h3>Total Reports</h3>
+            <p>{{ total_reports }}</p>
+        </div>
+
+        <div class="admin-stat-card">
+            <h3>Pending</h3>
+            <p>{{ stats['Pending'] }}</p>
+        </div>
+
+        <div class="admin-stat-card">
+            <h3>Under Review</h3>
+            <p>{{ stats['Under Review'] }}</p>
+        </div>
+
+        <div class="admin-stat-card">
+            <h3>Verified</h3>
+            <p>{{ stats['Verified'] }}</p>
+        </div>
+
+        <div class="admin-stat-card">
+            <h3>Rejected</h3>
+            <p>{{ stats['Rejected'] }}</p>
+        </div>
+
+    </section>
+
+    <section class="admin-reports">
+
+        <h2>All Accessibility Reports</h2>
+
+        {% if reports %}
+
+            <div class="admin-report-list">
+
+                {% for report in reports %}
+
+                    <article class="admin-report-card">
+
+                        <div class="admin-report-header">
+                            <h3>{{ report.place_name }}</h3>
+
+                            <span class="report-status">
+                                {{ report.status }}
+                            </span>
+                        </div>
+
+                        <p>
+                            <strong>Report ID:</strong>
+                            {{ report.id }}
+                        </p>
+
+                        <p>
+                            <strong>Reported by:</strong>
+                            {{ report.reporter_name or 'Unknown user' }}
+                        </p>
+
+                        <p>
+                            <strong>Email:</strong>
+                            {{ report.reporter_email or 'Not available' }}
+                        </p>
+
+                        <p>
+                            <strong>Address:</strong>
+                            {{ report.place_address }}
+                        </p>
+
+                        <p>
+                            <strong>Issue:</strong>
+                            {{ report.issue_type }}
+                        </p>
+
+                        <p>
+                            <strong>Description:</strong>
+                            {{ report.description }}
+                        </p>
+
+                        <p>
+                            <strong>Submitted:</strong>
+                            {{ report.created_at }}
+                        </p>
+
+                        {% if report.photo_filename %}
+
+                            <div class="admin-report-photo">
+                                <p><strong>Uploaded Evidence:</strong></p>
+
+                                <img
+                                    src="{{ url_for('uploaded_file', filename=report.photo_filename) }}"
+                                    alt="Accessibility issue evidence"
+                                    loading="lazy"
+                                >
+                            </div>
+
+                        {% else %}
+
+                            <p class="no-evidence">
+                                No photo evidence uploaded.
+                            </p>
+
+                        {% endif %}
+
+                        <form
+                            method="POST"
+                            action="{{ url_for('update_report_status', report_id=report.id) }}"
+                            class="admin-status-form"
+                        >
+
+                            <label for="status-{{ report.id }}">
+                                Update Report Status
+                            </label>
+
+                            <select
+                                name="status"
+                                id="status-{{ report.id }}"
+                                required
+                            >
+
+                                {% for status in allowed_statuses %}
+
+                                    <option
+                                        value="{{ status }}"
+                                        {% if report.status == status %}selected{% endif %}
+                                    >
+                                        {{ status }}
+                                    </option>
+
+                                {% endfor %}
+
+                            </select>
+
+                            <button type="submit">
+                                Update Status
+                            </button>
+
+                        </form>
+
+                    </article>
+
+                {% endfor %}
+
+            </div>
+
+        {% else %}
+
+            <p class="no-reports">
+                No accessibility reports have been submitted yet.
+            </p>
+
+        {% endif %}
+
+    </section>
+
+</main>
+
+</body>
+</html>

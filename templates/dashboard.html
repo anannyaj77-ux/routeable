@@ -1,0 +1,207 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Dashboard | Routeable</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<header>
+    <nav>
+        <a href="/" class="logo">Routeable</a>
+
+        <div>
+            <a href="/">Home</a>
+            <a href="/report">Report an Issue</a>
+            <a href="/logout">Logout</a>
+        </div>
+    </nav>
+</header>
+
+<main class="dashboard-container">
+
+    <section class="dashboard-heading">
+        <h1>My Dashboard</h1>
+        <p>Manage your account and track your accessibility reports.</p>
+    </section>
+
+    <section class="dashboard-profile">
+        <h2>Welcome, {{ user.name }}</h2>
+
+        <p><strong>Email:</strong> {{ user.email }}</p>
+        <p><strong>Account Type:</strong> {{ user.role|title }}</p>
+        <p><strong>Member Since:</strong> {{ user.created_at }}</p>
+    </section>
+
+    <!-- SAVED PLACES -->
+    <section class="dashboard-saved-places">
+
+        <h2>My Saved Places</h2>
+
+        <p class="saved-places-intro">
+            Your favourite locations, saved for quick access.
+        </p>
+
+        {% if saved_places %}
+
+            <div class="saved-place-grid">
+
+                {% for place in saved_places %}
+
+                    <article class="saved-place-card">
+
+                        <h3>{{ place.place_name }}</h3>
+
+                        <p>
+                            <strong>Address:</strong>
+                            {{ place.place_address }}
+                        </p>
+
+                        {% if place.latitude is not none and place.longitude is not none %}
+                            <a
+                                class="saved-place-map-link"
+                                href="https://www.openstreetmap.org/?mlat={{ place.latitude }}&mlon={{ place.longitude }}#map=17/{{ place.latitude }}/{{ place.longitude }}"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                            >
+                                View on Map
+                            </a>
+                        {% endif %}
+
+                        <p class="saved-place-date">
+                            Saved: {{ place.created_at }}
+                        </p>
+
+                        <form
+                            method="POST"
+                            action="{{ url_for('delete_saved_place', saved_id=place.id) }}"
+                            onsubmit="return confirm('Remove this saved place?');"
+                        >
+                            <button type="submit" class="remove-saved-place-btn">
+                                Remove Place
+                            </button>
+                        </form>
+
+                    </article>
+
+                {% endfor %}
+
+            </div>
+
+        {% else %}
+
+            <p class="no-saved-places">
+                You haven't saved any places yet. Search for a location on the map and save it.
+            </p>
+
+        {% endif %}
+
+    </section>
+
+    <!-- SUBMITTED REPORTS -->
+    <section class="dashboard-reports">
+
+        <h2>My Submitted Reports</h2>
+
+        {% if reports %}
+
+            <div class="report-grid">
+
+                {% for report in reports %}
+
+                    <article class="dashboard-report-card">
+
+                        <h3>{{ report.place_name }}</h3>
+
+                        <p>
+                            <strong>Address:</strong>
+                            {{ report.place_address }}
+                        </p>
+
+                        <p>
+                            <strong>Issue:</strong>
+                            {{ report.issue_type }}
+                        </p>
+
+                        <p>
+                            <strong>Description:</strong>
+                            {{ report.description }}
+                        </p>
+
+                        {% if report.photo_filename %}
+                            <div class="report-photo">
+                                <p><strong>Uploaded Evidence:</strong></p>
+
+                                <img
+                                    src="{{ url_for('uploaded_file', filename=report.photo_filename) }}"
+                                    alt="Photo submitted with accessibility report"
+                                    loading="lazy"
+                                >
+                            </div>
+                        {% endif %}
+
+                        <div class="report-tracking">
+
+                            <h4>Report Status</h4>
+
+                            <span class="status-badge status-{{ report.status|lower|replace(' ', '-') }}">
+                                {{ report.status }}
+                            </span>
+
+                            <p class="status-description">
+
+                                {% if report.status == 'Pending' %}
+                                    Your report has been received and is waiting for review.
+
+                                {% elif report.status == 'Under Review' %}
+                                    Your report is currently being checked by our admin team.
+
+                                {% elif report.status == 'Verified' %}
+                                    Your reported accessibility issue has been verified.
+
+                                {% elif report.status == 'Rejected' %}
+                                    Your report was not accepted after review.
+
+                                {% else %}
+                                    Your report status is currently unavailable.
+                                {% endif %}
+
+                            </p>
+
+                        </div>
+
+                        <p>
+                            <strong>Submitted:</strong>
+                            {{ report.created_at }}
+                        </p>
+
+                    </article>
+
+                {% endfor %}
+
+            </div>
+
+        {% else %}
+
+            <p class="no-reports">
+                You haven't submitted any accessibility reports yet.
+            </p>
+
+        {% endif %}
+
+        <a href="/report" class="dashboard-action">
+            Submit a New Report
+        </a>
+
+    </section>
+
+</main>
+
+</body>
+</html>

@@ -1,0 +1,18 @@
+
+# Environment secrets
+.env
+
+# Python virtual environment
+venv/
+__pycache__/
+*.pyc
+
+# Database backups
+*_backup.sql
+*.sql
+
+# Uploaded user photos
+uploads/
+
+# macOS files
+.DS_Store

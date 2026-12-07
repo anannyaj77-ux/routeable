@@ -1,0 +1,158 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Routeable | Navigate Without Barriers</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <!-- Leaflet Map CSS -->
+    <link rel="stylesheet"
+          href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <header class="navbar">
+        <div class="logo">
+            <span class="logo-icon"></span>
+            <span>Routeable</span>
+        </div>
+
+        
+<nav>
+    <a href="/">Home</a>
+    <a href="#features">Features</a>
+    <a href="/report">Report an Issue</a>
+
+    {% if session.get('user_id') %}
+        <a href="/dashboard">My Dashboard</a>
+        <span>Welcome, {{ session.get('user_name') }}</span>
+        <a href="/logout">Logout</a>
+    {% else %}
+        <a href="/login">Login</a>
+        <a href="/signup" class="signup-btn">Sign Up</a>
+    {% endif %}
+</nav>
+
+    </header>
+
+    <!-- Main Section -->
+    <main>
+
+        <section class="hero">
+            <div class="hero-content">
+                <p class="tagline">NAVIGATE WITHOUT BARRIERS</p>
+
+                <h1>Every Journey Should Be Accessible.</h1>
+
+                <p class="hero-description">
+                    Discover accessible places, explore routes
+                    and travel with greater confidence.
+                </p>
+
+                <div class="search-box">
+    <input
+        type="text"
+        id="locationSearch"
+        placeholder="Where would you like to go?"
+    >
+    <button id="searchButton">Search</button>
+</div>
+
+<button id="currentLocationButton" class="location-btn">
+     Use My Current Location
+</button>
+
+                <p class="guest-note">
+                    Explore as a guest. No account required.
+                </p>
+            </div>
+        </section>
+
+        <!-- Map Section -->
+        <section class="map-section">
+            <div class="section-heading">
+                <h2>Explore Your Surroundings</h2>
+                <p>Find places and explore the world around you.</p>
+            </div>
+<div class="route-planner">
+    <h3>Plan Your Route</h3>
+
+    <div class="route-inputs">
+        <input
+            type="text"
+            id="routeStart"
+            placeholder="Enter starting location"
+        >
+
+        <input
+            type="text"
+            id="routeDestination"
+            placeholder="Enter destination"
+        >
+
+        <button id="getRouteButton">
+            Get Route
+        </button>
+    </div>
+
+    <p id="routeStatus"></p>
+</div>
+            <div id="map"></div>
+            <div class="report-prompt">
+    <div>
+        <h3>Notice an Accessibility Issue?</h3>
+        <p>Help others by reporting accessibility problems at this location.</p>
+    </div>
+
+    <a href="/report" class="report-link">
+        Report an Issue →
+    </a>
+</div>
+            <div id="placeDetails" class="place-details">
+    <h3>Explore a Location</h3>
+    <p>Search for a destination to view its details.</p>
+</div>
+        </section>
+
+        <!-- Features Section -->
+        <section class="features" id="features">
+            <h2>Making Every Journey Easier</h2>
+
+            <div class="feature-container">
+
+                <div class="feature-card">
+                    <h3>Accessible Places</h3>
+                    <p>Discover places with available accessibility information.</p>
+                </div>
+
+                <div class="feature-card">
+                    <h3>Route Information</h3>
+                    <p>Explore routes and review available accessibility details.</p>
+                </div>
+
+                <div class="feature-card">
+                    <h3>Community Reports</h3>
+                    <p>Share accessibility updates and help others travel better.</p>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>© 2026 Routeable. Navigate Without Barriers.</p>
+    </footer>
+
+    <!-- Leaflet Map JavaScript -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+</html>
