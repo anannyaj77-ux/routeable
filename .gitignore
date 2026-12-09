@@ -10,6 +10,7 @@ __pycache__/
 # Database backups
 *_backup.sql
 *.sql
+!schema.sql
 
 # Uploaded user photos
 uploads/
