@@ -52,6 +52,30 @@ The application combines interactive maps, accessibility information, and commun
 - Update report statuses.
 - Accept or reject reports.
 
+## Application Screenshots
+
+### Homepage
+![Homepage](screenshots/homepage.png)
+
+### Login Page
+![Login](screenshots/login.png)
+
+### Interactive Map
+![Interactive Map](screenshots/map.png)
+
+### Route Navigation
+![Route Navigation](screenshots/navigation.png)
+
+### Accessibility Issue Reporting
+![Report an Issue](screenshots/report.png)
+
+### User Dashboard
+![User Dashboard](screenshots/dashboard.png)
+
+### Admin Dashboard
+![Admin Dashboard](screenshots/admin.png)
+
+
 ## Technology Stack
 
 | Technology | Purpose |
