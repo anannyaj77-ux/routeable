@@ -130,33 +130,87 @@ Routeable/
 
 ## Local Installation
 
-1. Clone the repository.
-2. Open the project folder.
-3. Create a Python virtual environment.
-4. Install the required dependencies.
+### Prerequisites
+
+- Python 3.9 or above
+- MySQL Server
+- Git
+
+### 1. Clone the repository
+
+Download or clone the Routeable repository and open the project folder.
+
+### 2. Create a virtual environment
+
+```bash
+python3 -m venv venv
+```
+
+Activate it on macOS or Linux:
+
+```bash
+source venv/bin/activate
+```
+
+For Windows:
+
+```bash
+venv\Scripts\activate
+```
+
+### 3. Install dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-5. Create and configure the MySQL database.
-6. Create a `.env` file with the required environment variables.
+### 4. Set up the database
+
+Log in to MySQL:
+
+```bash
+mysql -u root -p
+```
+
+Create the database:
+
+```sql
+CREATE DATABASE IF NOT EXISTS routeable;
+EXIT;
+```
+
+Import the database schema:
+
+```bash
+mysql -u root -p routeable < schema.sql
+```
+
+### 5. Configure environment variables
+
+Create a `.env` file in the main project folder.
 
 ```env
-FLASK_SECRET_KEY=your_secret_key
+FLASK_SECRET_KEY=your_generated_secret_key
 DB_HOST=localhost
-DB_USER=your_database_username
-DB_PASSWORD=your_database_password
+DB_USER=your_mysql_username
+DB_PASSWORD=your_mysql_password
 DB_NAME=routeable
 ```
 
-7. Run the application.
+Replace the placeholder values with your own configuration. Never commit the `.env` file to GitHub.
+
+### 6. Run the application
 
 ```bash
 python app.py
 ```
 
-8. Open the local URL displayed in the terminal.
+Open the local URL displayed in the terminal.
+
+### 7. Explore Routeable
+
+Create an account, search for locations, calculate routes, save places and submit accessibility reports.
+
 
 ## Security
 
